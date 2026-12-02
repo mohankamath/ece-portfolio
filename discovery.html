@@ -44,19 +44,17 @@
 
     <section id="idea" class="discovery-section prose" aria-labelledby="idea-heading">
       <h2 id="idea-heading">Starting idea</h2>
-      <p>I wanted to explore a musical instrument that responds to physical movement. The starting idea was to hold a motion sensor, record a pose with a chosen sound, and teach the instrument how movement should change that sound. Moving between recorded poses would then become a way to play. This gave me a reason to connect sensing, wireless communication, embedded programming, and audio in one hands-on project.</p>
-      <p>The system uses two ESP32-S3 boards. The Feather reads an LSM6DSOX accelerometer and gyroscope and transmits six motion axes over ESP-NOW. The display board receives the data and handles the interface, learned mapping, and synthesis. My work focused on the sensor and wireless path, testing, and connecting incoming motion data to the instrument’s interface and Iris model.</p>
+      <p>My starting idea was a musical instrument controlled by movement. I wanted to record a sensor pose with a chosen sound and teach the instrument how motion should change it. The system uses two ESP32-S3 boards: a Feather reads an LSM6DSOX accelerometer and gyroscope, then sends six motion axes over ESP-NOW. A touchscreen board receives the data and handles the learned mapping and synthesis. My work focused on sensing, wireless communication, integration, and testing.</p>
     </section>
 
     <section id="progress" class="discovery-section prose" aria-labelledby="progress-heading">
       <h2 id="progress-heading">Project progress</h2>
-      <p>I began by getting consistent accelerometer and gyroscope readings from the Feather. Next, I tested wireless delivery to a temporary receiver board. Once the link worked, I used a simple tilt-to-C4 test to check the whole input path. Tilting above about +22° triggered a note event, and returning below about +12° released it. Logging those events over USB made it possible to inspect the behavior before connecting it to sound.</p>
-      <p>The next stage introduced learned mappings. In Iris Motion Studio, recorded keyframes paired roll and pitch with MIDI note and volume targets. A live test with four keyframes produced 594 predictions, with notes ranging from MIDI 48 to 72 and volume from 15% to 85%. That helped me see the difference between receiving sensor data and turning it into a useful control signal.</p>
+      <p>I started with sensor readings, then verified wireless delivery to a temporary receiver. A tilt-to-C4 test checked whether movement reliably generated note events. In Iris Motion Studio, I then paired roll and pitch with MIDI note and volume targets. A four-keyframe test produced 594 live predictions.</p>
+      <p>The next stage connected the Feather to the touchscreen instrument. Three smoothed acceleration components and rotation activity became four inputs to Iris, which predicts 18 synth parameters. During a two-pose play test, the learned level and audible loudness followed the recorded orientations.</p>
       <figure class="project-media">
         <img src="assets/iris-motion-studio.webp" width="1597" height="1022" loading="lazy" alt="The earlier Iris Motion Studio interface before a receiver is connected, with a roll and pitch plot and controls for pose recording, MIDI note, and volume.">
         <figcaption>The earlier computer interface for recording motion-to-sound examples, shown before connecting the receiver.</figcaption>
       </figure>
-      <p>I then integrated the wireless Feather with the 3.5-inch touchscreen instrument. This version uses three smoothed acceleration components and rotation activity as four inputs to Iris, which predicts 18 synth parameters. In the two-pose play test, I recorded different A-level settings and moved between those orientations. The learned level and audible loudness followed the poses, completing the path from physical movement through wireless reception and prediction to sound.</p>
       <div class="signal-path" aria-label="Current instrument signal path">
         <span>LSM6DSOX sensor</span>
         <span>Feather + ESP-NOW</span>
@@ -67,26 +65,18 @@
 
     <section id="results" class="discovery-section prose" aria-labelledby="results-heading">
       <h2 id="results-heading">Successes and roadblocks</h2>
-      <p>The sensor and radio path became repeatable enough for live control. In one later sensor capture, the Feather produced 821 samples at 102.51 Hz with zero missing rows, read errors, or drops. A separate wireless capture kept the display connected while the Feather was powered separately. The touchscreen and steady audio tone were also verified before testing the learned controls.</p>
-      <p>Several failures shaped the project. The first tilt test produced extra note transitions during movement. Adding a 100-millisecond hold at each threshold produced three clean tilt-and-return cycles. A dark display was traced to temporary SPI buffer allocation failures. Reserving an internal transfer buffer let the display run, with zero allocation failures in a subsequent 15-second capture. A sensor connection problem also required reseating the cable before data returned.</p>
-      <p>The hardest learning issue appeared when two recorded sound levels barely changed with movement. Small differences in nearly stationary sensor inputs were being amplified during normalization. The fix excluded inputs whose recorded range was too small and bounded the active inputs to their demonstrated ranges. A replay of the saved poses helped reproduce and test the fix. After the corrected firmware was uploaded, both the learned levels and loudness followed the recorded poses in the hardware test.</p>
+      <p>A later sensor capture recorded 821 samples at 102.51 Hz with zero missing rows or read errors. The complete motion-to-sound path worked, but several failures required changes. Extra note transitions during tilting improved after adding a 100-millisecond hold. A dark display required a reserved transfer buffer, and an unresponsive sensor required reseating its cable.</p>
+      <p>The hardest issue was a learned level that barely changed with movement. Tiny sensor differences were amplified during normalization. Excluding inputs with too little recorded variation and bounding active inputs to their demonstrated ranges restored distinct responses to the two poses.</p>
     </section>
 
     <section id="skills" class="discovery-section prose" aria-labelledby="skills-heading">
       <h2 id="skills-heading">ECE skills gained</h2>
-      <ul class="skill-list">
-        <li><strong>Sensor interfacing.</strong> I learned to bring up an I²C motion sensor, interpret acceleration and angular velocity, and check sampling consistency.</li>
-        <li><strong>Embedded communication.</strong> I worked with packet formats, ESP-NOW pairing, receiver diagnostics, and the behavior of a system when fresh data stops arriving.</li>
-        <li><strong>Signal processing and learning.</strong> I connected smoothing, threshold timing, feature scaling, and sensor noise to the quality of the instrument’s response.</li>
-        <li><strong>Hardware debugging.</strong> Testing sensor readings, radio reception, display transfers, and audio separately helped me locate faults in the integrated system.</li>
-      </ul>
-      <p>I checked firmware changes against physical sensor captures and play tests. Understanding how sensing, communication, prediction, and audio depend on each other helped me trace problems through the complete instrument.</p>
+      <p>I gained experience reading an I²C sensor, interpreting acceleration and angular velocity, and checking sample consistency. I also learned to debug wireless packets and connect smoothing, threshold timing, and feature scaling to the instrument’s response. Testing sensing, reception, display, and sound individually helped me locate problems before repeating the complete play test. Comparing logs before and after a change gave me a way to check whether a fix actually addressed the failure. Replaying saved poses also made the learning problem easier to reproduce.</p>
     </section>
 
     <section id="reflection" class="discovery-section prose" aria-labelledby="reflection-heading">
       <h2 id="reflection-heading">Final thoughts</h2>
-      <p>The most satisfying result was hearing the loudness follow the poses I had taught. It connected the numerical readings in the logs to something I could feel and hear. The process also showed me that a model can run correctly and still feel unresponsive when its inputs are poorly prepared. Looking closely at the sensor data mattered as much as getting the firmware to compile.</p>
-      <p>This project gave me a practical connection to my interest in Signal &amp; Information Processing. Sampling, filtering, and feature scaling became decisions that affected an instrument’s playability. It also connected to my hardware interests through the limits of the boards and the work needed to keep sensing, display updates, and audio running together. I would like to continue by testing more distinct poses, refining transitions between sounds, and checking how reliably a learned mapping behaves across repeated sessions.</p>
+      <p>Hearing loudness follow the recorded poses made the project feel tangible. It showed me how sensor noise and preprocessing affect a system that someone actually uses. The work strengthened my interest in Signal &amp; Information Processing and connected it to embedded hardware. I would like to continue by teaching more poses, refining sound transitions, and testing whether learned mappings remain consistent across repeated sessions.</p>
     </section>
 
     <aside class="discovery-sources" aria-label="Project references">
