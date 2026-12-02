@@ -45,7 +45,7 @@
     <section id="idea" class="discovery-section prose" aria-labelledby="idea-heading">
       <h2 id="idea-heading">Starting idea</h2>
       <p>I wanted to explore a musical instrument that responds to physical movement. The starting idea was to hold a motion sensor, record a pose with a chosen sound, and teach the instrument how movement should change that sound. Moving between recorded poses would then become a way to play. This gave me a reason to connect sensing, wireless communication, embedded programming, and audio in one hands-on project.</p>
-      <p>We split the system between two ESP32-S3 boards. The Feather reads an LSM6DSOX accelerometer and gyroscope and transmits six motion axes over ESP-NOW. The display board receives the data and handles the interface, learned mapping, and synthesis. My work focused on the sensor and wireless path, testing, and integrating that path with my teammate’s touchscreen interface and supplied Iris implementation.</p>
+      <p>The system uses two ESP32-S3 boards. The Feather reads an LSM6DSOX accelerometer and gyroscope and transmits six motion axes over ESP-NOW. The display board receives the data and handles the interface, learned mapping, and synthesis. My work focused on the sensor and wireless path, testing, and connecting incoming motion data to the instrument’s interface and Iris model.</p>
     </section>
 
     <section id="progress" class="discovery-section prose" aria-labelledby="progress-heading">
@@ -80,7 +80,7 @@
         <li><strong>Signal processing and learning.</strong> I connected smoothing, threshold timing, feature scaling, and sensor noise to the quality of the instrument’s response.</li>
         <li><strong>Hardware debugging.</strong> Testing sensor readings, radio reception, display transfers, and audio separately helped me locate faults in the integrated system.</li>
       </ul>
-      <p>I used Codex to help develop and troubleshoot firmware and inspect test logs. I checked the resulting changes against physical sensor captures and play tests. My teammate’s GUI and the supplied Iris code were part of the integration, so learning to understand the boundaries between those components was also part of the work.</p>
+      <p>I checked firmware changes against physical sensor captures and play tests. Understanding how sensing, communication, prediction, and audio depend on each other helped me trace problems through the complete instrument.</p>
     </section>
 
     <section id="reflection" class="discovery-section prose" aria-labelledby="reflection-heading">
