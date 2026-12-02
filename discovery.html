@@ -6,7 +6,7 @@
   <meta name="description" content="Mohan Kamath’s ECE 1100 Discovery Project, a wireless musical instrument that learns mappings from motion to sound.">
   <title>Musical Instrument · Discovery Project | Mohan Kamath</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=discovery-20261202">
+  <link rel="stylesheet" href="styles.css?v=bowling-20261202">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -28,10 +28,12 @@
     <header class="discovery-intro">
       <p class="course">ECE 1100 Discovery Project</p>
       <h1>A musical instrument<br>controlled by motion</h1>
-      <p class="discovery-lead">An ESP32-S3 Feather sends motion wirelessly to a touchscreen instrument, where Iris learns how recorded poses should change the sound.</p>
+      <p class="discovery-lead">A bowling-ball enclosure houses the motion sensor and Feather. ESP-NOW sends movement data to a touchscreen instrument that learns how poses should change the sound.</p>
       <figure class="project-media">
-        <img src="assets/instrument-prototype.webp" width="1280" height="721" alt="My instrument hardware, with a Feather connected to the motion sensor on the left and a separate display board on the right.">
-        <figcaption>The instrument hardware during development, with the Feather and motion sensor beside the display board.</figcaption>
+        <a href="assets/bowling-enclosure.webp" aria-label="Open photo of the 3D-printed bowling-ball enclosure with three finger holes">
+          <img src="assets/bowling-enclosure.webp" width="1100" height="619" loading="lazy" alt="the 3D-printed bowling-ball enclosure with three finger holes">
+        </a>
+        <figcaption>I designed the bowling-ball enclosure in CAD and 3D printed it to make the sensor easy to hold and move.</figcaption>
       </figure>
       <nav class="discovery-nav" aria-label="Discovery Project topics">
         <a href="#idea">Starting idea</a>
@@ -44,17 +46,39 @@
 
     <section id="idea" class="discovery-section prose" aria-labelledby="idea-heading">
       <h2 id="idea-heading">Starting idea</h2>
-      <p>My starting idea was a musical instrument controlled by movement. I wanted to record a sensor pose with a chosen sound and teach the instrument how motion should change it. The system uses two ESP32-S3 boards: a Feather reads an LSM6DSOX accelerometer and gyroscope, then sends six motion axes over ESP-NOW. A touchscreen board receives the data and handles the learned mapping and synthesis. My work focused on sensing, wireless communication, integration, and testing.</p>
+      <p>My starting idea was a musical instrument controlled by movement. I wanted to record a sensor pose with a chosen sound and teach the instrument how motion should change it. I chose a bowling-ball shape because it could house the gyroscope and be held and moved easily. I designed the enclosure in CAD and 3D printed it, connecting the physical design to how someone would play the instrument.</p>
     </section>
 
     <section id="progress" class="discovery-section prose" aria-labelledby="progress-heading">
       <h2 id="progress-heading">Project progress</h2>
-      <p>I started with sensor readings, then verified wireless delivery to a temporary receiver. A tilt-to-C4 test checked whether movement reliably generated note events. In Iris Motion Studio, I then paired roll and pitch with MIDI note and volume targets. A four-keyframe test produced 594 live predictions.</p>
-      <p>The next stage connected the Feather to the touchscreen instrument. Three smoothed acceleration components and rotation activity became four inputs to Iris, which predicts 18 synth parameters. During a two-pose play test, the learned level and audible loudness followed the recorded orientations.</p>
+      <p>The system uses two ESP32-S3 boards. A Feather reads an LSM6DSOX accelerometer and gyroscope and sends six motion axes over ESP-NOW. The touchscreen board receives the data and handles the learned mapping and synthesis. I started with sensor readings, verified wireless delivery, and used a tilt-to-C4 test to check note events.</p>
+      <p>I then paired poses with sound targets in Iris Motion Studio before integrating the touchscreen instrument. Three smoothed acceleration components and rotation activity became four Iris inputs controlling 18 synth parameters. In a two-pose play test, the learned level and audible loudness followed the recorded orientations.</p>
+      <div class="discovery-gallery">
       <figure class="project-media">
-        <img src="assets/iris-motion-studio.webp" width="1597" height="1022" loading="lazy" alt="The earlier Iris Motion Studio interface before a receiver is connected, with a roll and pitch plot and controls for pose recording, MIDI note, and volume.">
-        <figcaption>The earlier computer interface for recording motion-to-sound examples, shown before connecting the receiver.</figcaption>
+        <a href="assets/bowling-electronics.webp" aria-label="Open photo of the Feather and LSM6DSOX motion sensor inside the open printed enclosure">
+          <img src="assets/bowling-electronics.webp" width="702" height="1000" loading="lazy" alt="the Feather and LSM6DSOX motion sensor inside the open printed enclosure">
+        </a>
+        <figcaption>The enclosure has space for the Feather and accelerometer/gyroscope assembly.</figcaption>
       </figure>
+      <figure class="project-media">
+        <a href="assets/instrument-pitch.webp" aria-label="Open photo of the powered touchscreen showing pitch and arpeggiator controls">
+          <img src="assets/instrument-pitch.webp" width="1100" height="759" loading="lazy" alt="the powered touchscreen showing pitch and arpeggiator controls">
+        </a>
+        <figcaption>Pitch controls include the performance mode, scale, starting note, and arpeggiator range and speed.</figcaption>
+      </figure>
+      <figure class="project-media">
+        <a href="assets/instrument-motion-fx.webp" aria-label="Open photo of the touchscreen showing vibrato, detune, chorus, echo, and reverb controls">
+          <img src="assets/instrument-motion-fx.webp" width="1100" height="832" loading="lazy" alt="the touchscreen showing vibrato, detune, chorus, echo, and reverb controls">
+        </a>
+        <figcaption>The Motion &amp; FX screen provides controls for vibrato, detune, and effects.</figcaption>
+      </figure>
+      <figure class="project-media">
+        <a href="assets/instrument-filters.webp" aria-label="Open photo of the touchscreen showing filter types, cutoff, resonance, and envelope controls">
+          <img src="assets/instrument-filters.webp" width="1100" height="702" loading="lazy" alt="the touchscreen showing filter types, cutoff, resonance, and envelope controls">
+        </a>
+        <figcaption>The Filters screen provides filter and envelope controls for shaping the sound.</figcaption>
+      </figure>
+      </div>
       <div class="signal-path" aria-label="Current instrument signal path">
         <span>LSM6DSOX sensor</span>
         <span>Feather + ESP-NOW</span>
@@ -65,18 +89,18 @@
 
     <section id="results" class="discovery-section prose" aria-labelledby="results-heading">
       <h2 id="results-heading">Successes and roadblocks</h2>
-      <p>A later sensor capture recorded 821 samples at 102.51 Hz with zero missing rows or read errors. The complete motion-to-sound path worked, but several failures required changes. Extra note transitions during tilting improved after adding a 100-millisecond hold. A dark display required a reserved transfer buffer, and an unresponsive sensor required reseating its cable.</p>
-      <p>The hardest issue was a learned level that barely changed with movement. Tiny sensor differences were amplified during normalization. Excluding inputs with too little recorded variation and bounding active inputs to their demonstrated ranges restored distinct responses to the two poses.</p>
+      <p>A sensor capture recorded 821 samples at 102.51 Hz with zero missing rows or read errors. Extra note transitions improved after adding a 100-millisecond hold. A dark display required a reserved transfer buffer. Tiny sensor differences also distorted the learned mapping; excluding inputs with too little variation and bounding active inputs restored distinct pose responses.</p>
+      <p>The radio link worked, but I did not yet have a battery for the handheld unit. I therefore could not test the enclosed instrument with completely untethered movement. Battery power and testing the finished enclosure remain next steps.</p>
     </section>
 
     <section id="skills" class="discovery-section prose" aria-labelledby="skills-heading">
       <h2 id="skills-heading">ECE skills gained</h2>
-      <p>I gained experience reading an I²C sensor, interpreting acceleration and angular velocity, and checking sample consistency. I also learned to debug wireless packets and connect smoothing, threshold timing, and feature scaling to the instrument’s response. Testing sensing, reception, display, and sound individually helped me locate problems before repeating the complete play test. Comparing logs before and after a change gave me a way to check whether a fix actually addressed the failure. Replaying saved poses also made the learning problem easier to reproduce.</p>
+      <p>I gained experience reading an I²C sensor, interpreting acceleration and angular velocity, debugging wireless packets, and relating smoothing and feature scaling to sound control. Designing and printing the enclosure also taught me to consider the relationship between component placement and a comfortable grip. Testing sensing, reception, display, and sound individually helped locate faults before repeating the complete play test. Comparing logs before and after changes helped check each fix. Replaying saved poses made the learning issue reproducible instead of depending on a single movement.</p>
     </section>
 
     <section id="reflection" class="discovery-section prose" aria-labelledby="reflection-heading">
       <h2 id="reflection-heading">Final thoughts</h2>
-      <p>Hearing loudness follow the recorded poses made the project feel tangible. It showed me how sensor noise and preprocessing affect a system that someone actually uses. The work strengthened my interest in Signal &amp; Information Processing and connected it to embedded hardware. I would like to continue by teaching more poses, refining sound transitions, and testing whether learned mappings remain consistent across repeated sessions.</p>
+      <p>Hearing loudness follow recorded poses made the project tangible. The bowling-ball enclosure gave the electronics a form that could be used as an instrument. This work strengthened my interest in Signal &amp; Information Processing and connected it to embedded hardware and physical design. I would like to add a battery, test movement with the electronics enclosed, teach more poses, and refine transitions between sounds.</p>
     </section>
 
     <aside class="discovery-sources" aria-label="Project references">

@@ -98,6 +98,8 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
 .discovery-section { padding-top: 2.4rem; }
 .discovery-section + .discovery-section { border-top: 1px solid var(--line); margin-top: 2rem; }
 .discovery-section h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); }
+.discovery-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.2rem; align-items: start; }
+.discovery-gallery .project-media { margin: 0; }
 .signal-path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: 1.2rem; }
 .signal-path span { display: grid; align-items: center; padding: .85rem; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 4px; background: var(--paper); text-align: center; font-weight: 600; }
 .skill-list { max-width: 70ch; padding-left: 1.25rem; }
@@ -121,6 +123,7 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
   .hero-photo { padding: 1rem; }
   .hero-photo img { width: min(100%, 10rem); }
   .signal-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .discovery-gallery { grid-template-columns: 1fr; }
   .thread figure, .project-figures { max-width: 34rem; }
   .project-index { grid-template-columns: 1fr; gap: .65rem; }
   .project-index a { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); column-gap: .75rem; align-items: center; }
