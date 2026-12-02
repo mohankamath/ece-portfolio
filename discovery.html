@@ -52,7 +52,7 @@
     <section id="progress" class="discovery-section prose" aria-labelledby="progress-heading">
       <h2 id="progress-heading">Project progress</h2>
       <p>The system uses two ESP32-S3 boards. A Feather reads an LSM6DSOX accelerometer and gyroscope and sends six motion axes over ESP-NOW. The touchscreen board receives the data and handles the learned mapping and synthesis. I started with sensor readings, verified wireless delivery, and used a tilt-to-C4 test to check note events.</p>
-      <p>I then paired poses with sound targets in Iris Motion Studio before integrating the touchscreen instrument. Three smoothed acceleration components and rotation activity became four Iris inputs controlling 18 synth parameters. In a two-pose play test, the learned level and audible loudness followed the recorded orientations.</p>
+      <p>Iris is a machine-learning library for microcontrollers. It learns from examples that pair sensor readings with sound settings, then predicts settings as the instrument moves between poses. I first recorded these examples in Iris Motion Studio before integrating the touchscreen instrument. Three smoothed acceleration components and rotation activity became four Iris inputs controlling 18 synth parameters. In a two-pose play test, the learned level and audible loudness followed the recorded orientations.</p>
       <div class="discovery-gallery">
       <figure class="project-media">
         <a href="assets/bowling-electronics.webp" aria-label="Open photo of the Feather and LSM6DSOX motion sensor inside the open printed enclosure">
