@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mohan Kamath’s ECE 1100 Discovery Project, a wireless musical instrument that learns mappings from motion to sound.">
+  <title>Musical Instrument · Discovery Project | Mohan Kamath</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=discovery-20261202">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Mohan Kamath</a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About Me</a>
+        <a href="index.html#resume">Résumé</a>
+        <a href="index.html#goals">Career Goals</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="discovery.html" aria-current="page">Discovery Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="discovery-page wrap" tabindex="-1">
+    <header class="discovery-intro">
+      <p class="course">ECE 1100 Discovery Project</p>
+      <h1>A musical instrument<br>controlled by motion</h1>
+      <p class="discovery-lead">An ESP32-S3 Feather sends motion wirelessly to a touchscreen instrument, where Iris learns how recorded poses should change the sound.</p>
+      <figure class="project-media">
+        <img src="assets/instrument-prototype.webp" width="1280" height="721" alt="My instrument hardware, with a Feather connected to the motion sensor on the left and a separate display board on the right.">
+        <figcaption>The instrument hardware during development, with the Feather and motion sensor beside the display board.</figcaption>
+      </figure>
+      <nav class="discovery-nav" aria-label="Discovery Project topics">
+        <a href="#idea">Starting idea</a>
+        <a href="#progress">Project progress</a>
+        <a href="#results">Successes &amp; roadblocks</a>
+        <a href="#skills">ECE skills gained</a>
+        <a href="#reflection">Final thoughts</a>
+      </nav>
+    </header>
+
+    <section id="idea" class="discovery-section prose" aria-labelledby="idea-heading">
+      <h2 id="idea-heading">Starting idea</h2>
+      <p>I wanted to explore a musical instrument that responds to physical movement. The starting idea was to hold a motion sensor, record a pose with a chosen sound, and teach the instrument how movement should change that sound. Moving between recorded poses would then become a way to play. This gave me a reason to connect sensing, wireless communication, embedded programming, and audio in one hands-on project.</p>
+      <p>We split the system between two ESP32-S3 boards. The Feather reads an LSM6DSOX accelerometer and gyroscope and transmits six motion axes over ESP-NOW. The display board receives the data and handles the interface, learned mapping, and synthesis. My work focused on the sensor and wireless path, testing, and integrating that path with my teammate’s touchscreen interface and supplied Iris implementation.</p>
+    </section>
+
+    <section id="progress" class="discovery-section prose" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Project progress</h2>
+      <p>I began by getting consistent accelerometer and gyroscope readings from the Feather. Next, I tested wireless delivery to a temporary receiver board. Once the link worked, I used a simple tilt-to-C4 test to check the whole input path. Tilting above about +22° triggered a note event, and returning below about +12° released it. Logging those events over USB made it possible to inspect the behavior before connecting it to sound.</p>
+      <p>The next stage introduced learned mappings. In Iris Motion Studio, recorded keyframes paired roll and pitch with MIDI note and volume targets. A live test with four keyframes produced 594 predictions, with notes ranging from MIDI 48 to 72 and volume from 15% to 85%. That helped me see the difference between receiving sensor data and turning it into a useful control signal.</p>
+      <figure class="project-media">
+        <img src="assets/iris-motion-studio.webp" width="1597" height="1022" loading="lazy" alt="The earlier Iris Motion Studio interface before a receiver is connected, with a roll and pitch plot and controls for pose recording, MIDI note, and volume.">
+        <figcaption>The earlier computer interface for recording motion-to-sound examples, shown before connecting the receiver.</figcaption>
+      </figure>
+      <p>I then integrated the wireless Feather with the 3.5-inch touchscreen instrument. This version uses three smoothed acceleration components and rotation activity as four inputs to Iris, which predicts 18 synth parameters. In the two-pose play test, I recorded different A-level settings and moved between those orientations. The learned level and audible loudness followed the poses, completing the path from physical movement through wireless reception and prediction to sound.</p>
+      <div class="signal-path" aria-label="Current instrument signal path">
+        <span>LSM6DSOX sensor</span>
+        <span>Feather + ESP-NOW</span>
+        <span>Iris on display board</span>
+        <span>AMY synth + audio codec</span>
+      </div>
+    </section>
+
+    <section id="results" class="discovery-section prose" aria-labelledby="results-heading">
+      <h2 id="results-heading">Successes and roadblocks</h2>
+      <p>The sensor and radio path became repeatable enough for live control. In one later sensor capture, the Feather produced 821 samples at 102.51 Hz with zero missing rows, read errors, or drops. A separate wireless capture kept the display connected while the Feather was powered separately. The touchscreen and steady audio tone were also verified before testing the learned controls.</p>
+      <p>Several failures shaped the project. The first tilt test produced extra note transitions during movement. Adding a 100-millisecond hold at each threshold produced three clean tilt-and-return cycles. A dark display was traced to temporary SPI buffer allocation failures. Reserving an internal transfer buffer let the display run, with zero allocation failures in a subsequent 15-second capture. A sensor connection problem also required reseating the cable before data returned.</p>
+      <p>The hardest learning issue appeared when two recorded sound levels barely changed with movement. Small differences in nearly stationary sensor inputs were being amplified during normalization. The fix excluded inputs whose recorded range was too small and bounded the active inputs to their demonstrated ranges. A replay of the saved poses helped reproduce and test the fix. After the corrected firmware was uploaded, both the learned levels and loudness followed the recorded poses in the hardware test.</p>
+    </section>
+
+    <section id="skills" class="discovery-section prose" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">ECE skills gained</h2>
+      <ul class="skill-list">
+        <li><strong>Sensor interfacing.</strong> I learned to bring up an I²C motion sensor, interpret acceleration and angular velocity, and check sampling consistency.</li>
+        <li><strong>Embedded communication.</strong> I worked with packet formats, ESP-NOW pairing, receiver diagnostics, and the behavior of a system when fresh data stops arriving.</li>
+        <li><strong>Signal processing and learning.</strong> I connected smoothing, threshold timing, feature scaling, and sensor noise to the quality of the instrument’s response.</li>
+        <li><strong>Hardware debugging.</strong> Testing sensor readings, radio reception, display transfers, and audio separately helped me locate faults in the integrated system.</li>
+      </ul>
+      <p>I used Codex to help develop and troubleshoot firmware and inspect test logs. I checked the resulting changes against physical sensor captures and play tests. My teammate’s GUI and the supplied Iris code were part of the integration, so learning to understand the boundaries between those components was also part of the work.</p>
+    </section>
+
+    <section id="reflection" class="discovery-section prose" aria-labelledby="reflection-heading">
+      <h2 id="reflection-heading">Final thoughts</h2>
+      <p>The most satisfying result was hearing the loudness follow the poses I had taught. It connected the numerical readings in the logs to something I could feel and hear. The process also showed me that a model can run correctly and still feel unresponsive when its inputs are poorly prepared. Looking closely at the sensor data mattered as much as getting the firmware to compile.</p>
+      <p>This project gave me a practical connection to my interest in Signal &amp; Information Processing. Sampling, filtering, and feature scaling became decisions that affected an instrument’s playability. It also connected to my hardware interests through the limits of the boards and the work needed to keep sensing, display updates, and audio running together. I would like to continue by testing more distinct poses, refining transitions between sounds, and checking how reliably a learned mapping behaves across repeated sessions.</p>
+    </section>
+
+    <aside class="discovery-sources" aria-label="Project references">
+      <p>Project references</p>
+      <ul>
+        <li><a href="https://github.com/kylebsmith/iris">Iris learning library</a></li>
+        <li><a href="https://github.com/cmtl-ml-instruments/instruments/tree/main/group-2/GutterBallUI3.5/src/ui">Group touchscreen interface source</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><p class="footer-name">Mohan Kamath</p><p>Georgia Tech · Computer Engineering · ECE 1100</p></div>
+      <a href="index.html#projects">Back to portfolio projects</a>
+    </div>
+  </footer>
+</body>
+</html>

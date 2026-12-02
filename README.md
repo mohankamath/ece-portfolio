@@ -19,7 +19,9 @@ This site uses plain HTML, CSS, and local SVG illustrations. Open `index.html` i
 
 ## Finish the Discovery Project Feature before the showcase
 
-The Musical Instrument article (`id="discovery"` in `index.html`) has a **400+ word** write-up on the problem, process, and bench-test results, plus the supplied prototype photo and Iris Motion Studio screenshot. The showcase requires at least **one photo or video you took or created of the project**. Use the showcase prompts to check that you’ve covered the required questions and add any newer results.
+The dedicated `discovery.html` page covers the starting idea, semester progress, successes and roadblocks, ECE skills gained, and final thoughts. It includes a **400+ word** write-up, the supplied prototype photo, and the earlier Iris Motion Studio screenshot. The homepage links to it through the main menu and Projects section.
+
+For the virtual showcase, use this page as the basis for a roughly five-minute tour. The guidelines ask you to explain the material conversationally, attend the entire session, and participate in discussions with your camera on unless an accommodation has been approved. Use the session link supplied by your Peer Leader.
 
 The completed portfolio needs **1,000 words and five visuals** in total. The site already clears both thresholds. Push updates to the same branch to keep the URL you submitted.
 

@@ -90,6 +90,23 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
 .example-figure { max-width: 34rem; margin-block: 1rem; }
 .project-media { margin-block: 1.15rem; }
 
+.discovery-page { max-width: 54rem; padding-block: 2.5rem 3.5rem; }
+.discovery-intro h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); }
+.discovery-lead { max-width: 66ch; margin-top: 1rem; font-size: 1.12rem; }
+.discovery-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; padding-block: .65rem; border-block: 1px solid var(--line); }
+.discovery-nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.discovery-section { padding-top: 2.4rem; }
+.discovery-section + .discovery-section { border-top: 1px solid var(--line); margin-top: 2rem; }
+.discovery-section h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); }
+.signal-path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin-top: 1.2rem; }
+.signal-path span { display: grid; align-items: center; padding: .85rem; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 4px; background: var(--paper); text-align: center; font-weight: 600; }
+.skill-list { max-width: 70ch; padding-left: 1.25rem; }
+.skill-list li + li { margin-top: .8rem; }
+.discovery-sources { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.discovery-sources p { font-weight: 650; }
+.discovery-sources ul { padding-left: 1.25rem; }
+.discovery-sources li + li { margin-top: .3rem; }
+
 .site-footer { background: var(--gold-light); color: var(--ink); font-size: .88rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding-block: 1.3rem; }
 .footer-name { font-weight: 750; }
@@ -103,6 +120,7 @@ figcaption { margin-top: .35rem; color: var(--muted); font-size: .86rem; }
   .hero-name h1 span { display: inline; }
   .hero-photo { padding: 1rem; }
   .hero-photo img { width: min(100%, 10rem); }
+  .signal-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .thread figure, .project-figures { max-width: 34rem; }
   .project-index { grid-template-columns: 1fr; gap: .65rem; }
   .project-index a { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); column-gap: .75rem; align-items: center; }
